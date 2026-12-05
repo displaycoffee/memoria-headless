@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
 @use '_core/styles/_theme';
 
 //// CONTENT - POSTS AND PAGES
@@ -36,9 +36,9 @@
 					margin: -16px -16px 5px -16px;
 					padding: 16px 48px 16px 16px;
 					&:hover {
-						background-color: theme.$color-08;
-						.hndle {
-							color: theme.$color-05;
+						background-color: theme.$color-bg;
+						.hndle:hover {
+							color: theme.$color-link;
 						}
 					}
 					&, .hndle {
@@ -46,12 +46,15 @@
 					}
 					.hndle {
 						font-size: 13px;
-						font-weight: 499;
-						color: theme.$color-04;
+						font-weight: var(--wpds-typography-font-weight-emphasis,600);
+						color: theme.$color-body;
 					}
 					.handle-actions {
-						@include mixins.position($type: absolute, $right: 16px, $top: 50%);
-						@include mixins.transform(translateY(-50%));
+						@include mixins.position($right: 16px, $top: 50%);
+						transform: translateY(-50%);
+						.wp-tooltip:not(:has(.handlediv)) {
+							display: none;
+						}
 						.handlediv {
 							@include mixins.sizing(24px, 24px);
 							background-repeat: no-repeat;

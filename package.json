@@ -16,7 +16,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"devDependencies": {
-		"@displaycoffee/styles": "^1.0.0",
+		"@displaycoffee/memoria": "^1.0.0",
 		"@eslint/js": "^9.39.5",
 		"@vitejs/plugin-basic-ssl": "^2.3.0",
 		"eslint": "^9.39.5",

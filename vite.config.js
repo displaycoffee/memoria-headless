@@ -2,6 +2,7 @@
 import { cpSync, readdirSync } from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { NodePackageImporter } from 'sass';
 import { defineConfig } from 'vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
@@ -77,7 +78,7 @@ export default defineConfig({
 		preprocessorOptions: {
 			scss: {
 				loadPaths: [srcPath], // Lets Sass @use files from src without relative paths, e.g. @use '_core/styles/_theme'
-				importers: [memoriaImporter],
+				importers: [memoriaImporter, new NodePackageImporter()], // NodePackageImporter resolves pkg: URLs from package exports, e.g. @use 'pkg:@displaycoffee/memoria/mixins'
 			},
 		},
 	},

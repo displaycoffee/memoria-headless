@@ -50,7 +50,7 @@
 						color: theme.$color-body;
 					}
 					.handle-actions {
-						@include mixins.position($type: absolute, $right: 16px, $top: 50%);
+						@include mixins.position($right: 16px, $top: 50%);
 						transform: translateY(-50%);
 						.wp-tooltip:not(:has(.handlediv)) {
 							display: none;

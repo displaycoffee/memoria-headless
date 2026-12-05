@@ -52,7 +52,7 @@
 					padding-right: 65px;
 				}
 				.character-count {
-					@include mixins.position($type: absolute, $right: 10px, $top: auto);
+					@include mixins.position($right: 10px, $top: auto);
 					padding-right: 0;
 				}
 			}
